@@ -27,7 +27,7 @@ parse_url <- function(urlstring, session = session, ...){
   info=read.table(file="functions/info.txt",header=TRUE)
   for (i in 1:length(updatethese[,1])) {
     a=c(updatethese[i,1],updatethese[i,2])
-    b=info[info$name==a[[1]],2]
+    b=info[info$name==a[[1]],2]; if (length(b)!=1 || is.na(b)) next
     if (b=="checkboxInput") updateCheckboxInput(session, inputId=a[[1]], value=as.logical(a[[2]]))
     if (b=="colourInput") updateColourInput(session, inputId=a[[1]], value=a[[2]])
     if (b=="radioButtons") updateRadioButtons(session, inputId=a[[1]], selected=a[[2]])
